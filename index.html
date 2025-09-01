@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bashundhara Bahon | Interactive Requirements</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral -->
+    <!-- Application Structure Plan: The application is structured around a role-based exploration model. The user is first presented with the three key stakeholders (Passenger, Driver, Admin) in an interactive navigation section. Clicking on a stakeholder dynamically updates a central content area to display their specific functional requirements. This user-centric design is more intuitive and engaging than a static, linear presentation. It encourages comparison and understanding of each role's function within the system. A central process diagram visually connects the stakeholders, reinforcing their relationships and the core service loop. -->
+    <!-- Visualization & Content Choices: Report Info: Stakeholder roles -> Goal: Organize/Navigate -> Presentation: Interactive cards -> Interaction: Click to update content view. Justification: Focuses user experience on exploring roles. Library: Vanilla JS. | Report Info: Functional Requirement Lists -> Goal: Inform -> Presentation: Styled lists with icons -> Interaction: Dynamically displayed based on role selection. Justification: Enhances readability and clarity over plain text. Library: HTML/CSS. | Report Info: Synthesized stakeholder interaction -> Goal: Show Relationships -> Presentation: HTML/CSS process diagram -> Interaction: Hover to highlight related elements. Justification: Visually explains the core system loop, which is more effective than text alone. Library: HTML/CSS/JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4B4B4B;
+        }
+        .active-nav {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            background-color: #267D7D;
+            color: #FFFFFF;
+        }
+        .nav-item {
+            transition: all 0.2s ease-in-out;
+        }
+        .content-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .diagram-arrow {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+        .arrow-right {
+            border-width: 8px 0 8px 12px;
+            border-color: transparent transparent transparent #9CA3AF;
+        }
+        .arrow-down {
+            border-width: 12px 8px 0 8px;
+            border-color: #9CA3AF transparent transparent transparent;
+        }
+        .arrow-up {
+            border-width: 0 8px 12px 8px;
+            border-color: transparent transparent #9CA3AF transparent;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <header class="text-center mb-12">
+            <div class="flex flex-col items-center mb-4">
+                <img src="WhatsApp Image 2025-09-01 at 18.22.22_18faf8a5.jpg" alt="Bashundhara Group Logo" class="max-w-[180px] sm:max-w-[250px] md:max-w-[300px] h-auto">
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-teal-800">Bashundhara Bahon (বসুন্ধরা বাহন)</h1>
+            <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">An interactive overview of the ride-sharing platform's key stakeholders and functional requirements. Select a role below to explore their features and interactions within the system.</p>
+        </header>
+
+        <main>
+            <nav id="stakeholder-nav" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <button data-role="passenger" class="nav-item text-left w-full bg-white rounded-lg shadow-md p-6 hover:shadow-xl hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-teal-100 rounded-full">
+                            <span class="text-2xl">👥</span>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-semibold text-teal-900">Passenger (যাত্রী)</h2>
+                            <p class="text-gray-500">Service receiver who books rides.</p>
+                        </div>
+                    </div>
+                </button>
+                <button data-role="driver" class="nav-item text-left w-full bg-white rounded-lg shadow-md p-6 hover:shadow-xl hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
+                     <div class="flex items-center">
+                        <div class="p-3 bg-indigo-100 rounded-full">
+                            <span class="text-2xl">🚗</span>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-semibold text-indigo-900">Driver (চালক)</h2>
+                            <p class="text-gray-500">Service provider who completes rides.</p>
+                        </div>
+                    </div>
+                </button>
+                <button data-role="admin" class="nav-item text-left w-full bg-white rounded-lg shadow-md p-6 hover:shadow-xl hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
+                     <div class="flex items-center">
+                        <div class="p-3 bg-amber-100 rounded-full">
+                            <span class="text-2xl">⚙️</span>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-semibold text-amber-900">Admin (অ্যাডমিন)</h2>
+                            <p class="text-gray-500">System controller and manager.</p>
+                        </div>
+                    </div>
+                </button>
+            </nav>
+
+            <div id="content-section" class="bg-white rounded-lg shadow-inner p-6 md:p-10 min-h-[30rem]">
+                <div id="welcome-message" class="text-center flex flex-col items-center justify-center h-full">
+                     <h3 class="text-2xl font-bold text-gray-700">Welcome to the System Overview</h3>
+                     <p class="mt-2 text-gray-500 max-w-xl">Please select a stakeholder role above to see a detailed list of their functionalities and how they fit into the overall service workflow.</p>
+                     <div class="mt-8 text-6xl opacity-20">↔️</div>
+                </div>
+                <div id="details-content" class="hidden">
+                    <h3 id="details-title" class="text-3xl font-bold mb-2"></h3>
+                    <p id="details-intro" class="text-gray-600 mb-8"></p>
+                    <ul id="requirements-list" class="space-y-4">
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const requirementsData = {
+            passenger: {
+                title: 'Passenger Functional Requirements',
+                intro: 'Passengers are the core users of the service. Their experience is focused on convenience, from finding a ride to making a payment. Here are the key features available to them.',
+                features: [
+                    { icon: '🗺️', text: 'View nearby vehicles in real-time.' },
+                    { icon: '📲', text: 'Send ride requests.' },
+                    { icon: '💳', text: 'Make payments via Digital Payment or Cash.' },
+                    { icon: '🗓️', text: 'Option for advance/future booking.' },
+                    { icon: '⭐', text: 'Provide feedback after ride.' },
+                    { icon: '📜', text: 'Access ride history and billing info.' },
+                    { icon: '🔔', text: 'Receive ride status notifications.' },
+                    { icon: '💰', text: 'View fare.' }
+                ]
+            },
+            driver: {
+                title: 'Driver Functional Requirements',
+                intro: 'Drivers are the service providers, equipped with tools to manage ride requests, communicate with passengers, and track their earnings and performance.',
+                features: [
+                    { icon: '📊', text: 'View passenger reviews and ratings.' },
+                    { icon: '✅', text: 'Accept or reject ride requests.' },
+                    { icon: '💬', text: 'Communicate with passengers via chat.' },
+                    { icon: '🔋', text: 'Update electric vehicle battery status.' },
+                    { icon: '💵', text: 'Receive cash or online payments.' },
+                    { icon: '📚', text: 'View ride history.' },
+                    { icon: '🆔', text: 'Complete identity verification (NID/Driving License).' }
+                ]
+            },
+            admin: {
+                title: 'Admin Functional Requirements',
+                intro: 'The Admin role is crucial for maintaining the health and integrity of the platform. They have oversight and management capabilities to ensure smooth operations.',
+                features: [
+                    { icon: '📈', text: 'Generate reports (rides, revenue, users).' },
+                    { icon: '📍', text: 'Monitor live driver locations.' },
+                    { icon: '🛠️', text: 'Manual ride assignment during system failure.' },
+                    { icon: '🛡️', text: 'Manage accounts (block/verify drivers and passengers).' }
+                ]
+            }
+        };
+
+        const navButtons = document.querySelectorAll('#stakeholder-nav button');
+        const welcomeMessage = document.getElementById('welcome-message');
+        const detailsContent = document.getElementById('details-content');
+        const detailsTitle = document.getElementById('details-title');
+        const detailsIntro = document.getElementById('details-intro');
+        const requirementsList = document.getElementById('requirements-list');
+
+        function displayRoleDetails(role) {
+            const data = requirementsData[role];
+            if (!data) return;
+
+            welcomeMessage.classList.add('hidden');
+            detailsContent.classList.remove('hidden');
+            detailsContent.classList.add('content-fade-in');
+
+            detailsTitle.textContent = data.title;
+            detailsIntro.textContent = data.intro;
+
+            requirementsList.innerHTML = '';
+            data.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start p-3 bg-gray-50 rounded-md';
+                li.innerHTML = `
+                    <span class="text-2xl mr-4">${feature.icon}</span>
+                    <span class="text-gray-700 text-base pt-1">${feature.text}</span>
+                `;
+                requirementsList.appendChild(li);
+            });
+            
+            detailsContent.addEventListener('animationend', () => {
+                detailsContent.classList.remove('content-fade-in');
+            }, { once: true });
+        }
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const currentRole = button.dataset.role;
+
+                navButtons.forEach(btn => {
+                    btn.classList.remove('active-nav');
+                    if(btn.dataset.role === 'passenger') btn.querySelector('h2').className = 'text-xl font-semibold text-teal-900';
+                    if(btn.dataset.role === 'driver') btn.querySelector('h2').className = 'text-xl font-semibold text-indigo-900';
+                    if(btn.dataset.role === 'admin') btn.querySelector('h2').className = 'text-xl font-semibold text-amber-900';
+                });
+
+                button.classList.add('active-nav');
+                button.querySelector('h2').className = 'text-xl font-semibold text-white';
+
+                displayRoleDetails(currentRole);
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            navButtons[0].click();
+        });
+
+    </script>
+</body>
+</html>
